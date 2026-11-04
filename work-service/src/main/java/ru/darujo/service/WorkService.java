@@ -310,7 +310,7 @@ public class WorkService {
                 || (stageZiLe != null && stageZiLe != 9) || task != null)
                 && (sort == null || sort.contains("stageZi") || sort.contains("task"))) {
             List<Work> workList = null;
-            if (name != null || codeSap != null || codeZi != null) {
+            if (name != null || codeSap != null || codeZi != null || releaseId != null) {
                 workList = workRepository.findAll(specification);
 
             }
@@ -320,7 +320,7 @@ public class WorkService {
             return workProjectService.getWorkFull(page, size, sort, stageZiGe, stageZiLe, task, projectId, workList);
         }
 
-        specification = Specifications.in(specification, "id", workProjectLittleService.getListWorkId(task, stageZiLe, stageZiGe));
+        specification = Specifications.in(specification, "id", workProjectLittleService.getListWorkId(projectId, task, stageZiLe, stageZiGe));
 
         Page<@NonNull Work> workPage;
         workPage = Specifications.findAll(workRepository, page, size, specification, sort);
@@ -373,7 +373,7 @@ public class WorkService {
             }
             return workProjectLittleService.getWorkFull(page, size, sort, stageZiGe, stageZiLe, task, projectId, workLittleList);
         }
-        specification = Specifications.in(specification, "id", workProjectLittleService.getListWorkId(task, stageZiLe, stageZiGe));
+        specification = Specifications.in(specification, "id", workProjectLittleService.getListWorkId(projectId, task, stageZiLe, stageZiGe));
         Page<@NonNull WorkLittle> workPage = Specifications.findAll(workLittleRepository, page, size, specification, sort);
         return workPage.map(workLittle -> new WorkLittleFull(workLittle, projectId == null ? null : workProjectLittleService.getWorkProject(workLittle, projectId)));
     }

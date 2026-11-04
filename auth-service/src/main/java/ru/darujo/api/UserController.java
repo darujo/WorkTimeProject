@@ -106,8 +106,8 @@ public class UserController {
     @GetMapping("/user/password/recovery")
     public boolean passwordRecovery(@RequestHeader String username,
                                     @RequestParam String code,
-                                    @RequestParam String email) {
-        return userService.recoveryPassword(username, code, email);
+                                    @RequestParam String passwordNew) {
+        return userService.recoveryPassword(username, code, passwordNew);
 
     }
     @Autowired

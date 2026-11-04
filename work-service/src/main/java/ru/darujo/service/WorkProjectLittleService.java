@@ -43,11 +43,11 @@ public class WorkProjectLittleService {
         return workProjectLittleRepository.save(workProject);
     }
 
-    public List<Long> getListWorkId(String task, Integer stageZiLe, Integer stageZiGe) {
+    public List<Long> getListWorkId(Long projectId, String task, Integer stageZiLe, Integer stageZiGe) {
         if (task == null && stageZiLe == null && stageZiGe == null) {
             return null;
         }
-        return getListWork(null, null, null, stageZiGe, stageZiLe, task, null, null).stream().map(workProjectLittle -> workProjectLittle.getWorkLittle().getId()).toList();
+        return getListWork(null, null, null, stageZiGe, stageZiLe, task, projectId, null).stream().map(workProjectLittle -> workProjectLittle.getWorkLittle().getId()).toList();
     }
 
     public Page<WorkProjectLittle> getListWork(Integer page, Integer size, List<String> sort, Integer stageZiGe, Integer stageZiLe, String task, Long projectId, List<WorkLittle> workLittleList) {

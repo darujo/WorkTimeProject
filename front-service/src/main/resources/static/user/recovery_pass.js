@@ -29,7 +29,7 @@ angular.module('workTimeService').controller('recoveryPassController', function 
                 url: constPatchUser,
                 method: "get",
                 params: {
-                    email: $scope.User.passwordNew,
+                    passwordNew: $scope.User.passwordNew,
                     code: code
                 }
             }).then(function (response) {
