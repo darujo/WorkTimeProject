@@ -26,6 +26,8 @@ public class FileController {
     @PostMapping("")
     public List<Long> saveFile(@RequestParam String objectType,
                                @RequestParam String objectId,
+                               @RequestParam(required = false) String dir,
+                               @RequestParam(defaultValue = "false") boolean delDouble,
                                @RequestPart(name = "file", required = false) List<MultipartFile> files,
                                @RequestHeader String username) {
 

@@ -66,6 +66,10 @@ spring:
           #                classpath:certs/russian_trusted_sub_ca_2024.cer,
           #                classpath:certs/russian_trusted_sub_ca_gost_2025.cer
           routes:
+            - id: udaru
+              uri: "http://localhost:777"
+              predicates:
+                - Host=ndfl.sheduler.ru,test.darujo.ru*
             - id: gate
               uri: forward:///v1/system/shutdownContext
               predicates:

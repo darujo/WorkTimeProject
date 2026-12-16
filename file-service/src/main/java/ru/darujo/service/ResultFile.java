@@ -46,6 +46,8 @@ public class ResultFile {
         if (sevenZOutputFile != null) {
             ArchiveService.saveArchive(sevenZOutputFile);
         }
+        archive = null;
+        sevenZOutputFile = null;
         if (content != null) {
             return new InputStreamResource(new ByteArrayInputStream(content));
         }
